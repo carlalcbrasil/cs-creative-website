@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CS CREATIVE | Portfólio Criativo · Carlos Saul</title>
+<meta name="description" content="CS Creative por Carlos Saul — Fotografia, Vídeo e Reels para o mercado imobiliário, arquitetura e marcas em Goiânia/GO.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F3F2EE;
+  --bg-stone: #E7E5DF;
+  --white: #FFFFFF;
+  --ink: #161615;
+  --dark: #1E1E1D;
+  --muted: #76746E;
+  --muted-lt: #9E9C95;
+  --line: #161615;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --cond: 'Bebas Neue', sans-serif;
+  --sans: 'Inter', -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+body { font-family: var(--sans); font-weight: 300; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+img, video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* SCROLL PROGRESS */
+#scroll-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  background: var(--ink);
+  width: 0%;
+  z-index: 1000;
+}
+
+/* STICKY NAVBAR (Clean Editorial Header) */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 62px;
+  background: #f3f2ee;
+  border-bottom: 2px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4vw;
+  z-index: 600;
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.nav-brand img {
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 2.2vw;
+}
+nav ul a {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 6px 0;
+  position: relative;
+  transition: color 0.25s;
+}
+nav ul a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0%; height: 2px;
+  background: var(--ink);
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+nav ul a:hover, nav ul a.active { color: var(--ink); }
+nav ul a:hover::after, nav ul a.active::after { width: 100%; }
+
+.nav-cta {
+  padding: 9px 20px;
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border: 1px solid var(--ink);
+  transition: 0.25s;
+}
+.nav-cta:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+/* WATERMARK BACKGROUND LETTERS (Beauté Pin 926052742136039550) */
+.watermark {
+  position: absolute;
+  font-family: var(--cond);
+  font-size: clamp(7rem, 20vw, 21rem);
+  line-height: 0.8;
+  color: rgba(22, 22, 21, 0.045);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  z-index: 0;
+}
+.watermark.on-dark {
+  color: rgba(255, 255, 255, 0.035);
+}
+
+/* 1ª DOBRA — FULL-BLEED CINEMATIC VIDEO HERO */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 620px;
+  padding: 62px 5vw 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  text-align: left;
+  border-bottom: 2px solid var(--line);
+  background: var(--dark);
+  overflow: hidden;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  filter: contrast(1.04) brightness(0.82);
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 14, 13, 0.45) 0%,
+    rgba(14, 14, 13, 0.32) 45%,
+    rgba(14, 14, 13, 0.72) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  padding: 4vh 0 12vh;
+  color: var(--white);
+}
+
+.hero-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(18, 18, 17, 0.35);
+  backdrop-filter: blur(8px);
+  color: var(--white);
+  margin-bottom: 1.6rem;
+}
+
+.hero-title {
+  font-family: 'Plus Jakarta Sans', var(--sans);
+  font-weight: 300;
+  font-size: clamp(2.2rem, 4.4vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  text-shadow: 0 8px 32px rgba(0, 0, 0, 0.38);
+}
+.hero-title strong {
+  font-weight: 600;
+}
+
+.hero-desc {
+  max-width: 540px;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.86);
+  margin: 1.5rem 0 2.2rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.hero-btns {
+  display: flex;
+  justify-content: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 30px;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1px solid var(--white);
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn:hover {
+  background: transparent;
+  color: var(--white);
+}
+.btn.outline {
+  background: rgba(18, 18, 17, 0.35);
+  backdrop-filter: blur(8px);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.65);
+}
+.btn.outline:hover {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--white);
+}
+
+.hero-scroll-cue {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.hero-scroll-cue::after {
+  content: "";
+  width: 1px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.75);
+  animation: cue-line 2s ease-in-out infinite;
+}
+@keyframes cue-line {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+.hero-sound-btn {
+  position: absolute;
+  bottom: 24px;
+  right: 4vw;
+  z-index: 3;
+  background: rgba(18, 18, 17, 0.55);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: var(--white);
+  padding: 8px 14px;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.25s;
+}
+.hero-sound-btn:hover {
+  background: var(--white);
+  color: var(--ink);
+}
+
+/* KOVE KINETIC 2-BAND OPPOSING MARQUEE (Dynamic Motion without clutter) */
+.marquee-wrap {
+  border-bottom: 2px solid var(--line);
+  overflow: hidden;
+  user-select: none;
+}
+.mq-row {
+  display: flex;
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 12px 0;
+}
+.mq-row.dark {
+  background: var(--ink);
+  color: var(--bg);
+}
+.mq-row.light {
+  background: var(--bg);
+  color: var(--ink);
+  border-top: 2px solid var(--line);
+}
+.mq-track {
+  display: inline-flex;
+  animation: mq-l 28s linear infinite;
+}
+.mq-row.reverse .mq-track {
+  animation: mq-r 26s linear infinite;
+}
+.mq-item {
+  font-family: var(--cond);
+  font-size: 1.55rem;
+  letter-spacing: 0.12em;
+  padding: 0 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.mq-item em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  text-transform: none;
+}
+.mq-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+  flex-shrink: 0;
+}
+@keyframes mq-l { to { transform: translateX(-50%); } }
+@keyframes mq-r { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+/* WIX 1947 SECTION HEADER BAND WITH VERTICAL SPINE */
+.sec-header {
+  background: var(--white);
+  padding: 36px 4vw 28px;
+  text-align: center;
+  border-bottom: 2px solid var(--line);
+  position: relative;
+}
+.spine {
+  width: 1px;
+  height: 40px;
+  background: var(--ink);
+  margin: 0 auto 12px;
+}
+.sec-header h2 {
+  font-family: var(--cond);
+  font-size: 2.1rem;
+  letter-spacing: 0.16em;
+  font-weight: 400;
+}
+.sec-header h2 span {
+  color: var(--muted-lt);
+  margin-right: 10px;
+}
+.sec-header p {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+/* 01 SERVIÇOS — BEAUTÉ INTERACTIVE HOVER LIST + LIVE PHOTO PREVIEW */
+.sec-services {
+  position: relative;
+  background: var(--bg);
+  padding: 5.5vw 5vw;
+  border-bottom: 2px solid var(--line);
+  overflow: hidden;
+}
+.srv-layout {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 4vw;
+  align-items: stretch;
+}
+.srv-list {
+  border-top: 2px solid var(--line);
+}
+.srv-item {
+  display: grid;
+  grid-template-columns: 54px 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.8rem 1.2rem;
+  border-bottom: 2px solid var(--line);
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, padding-left 0.3s;
+}
+.srv-item .s-num {
+  font-family: var(--cond);
+  font-size: 1.9rem;
+  color: var(--muted-lt);
+  transition: color 0.3s;
+}
+.srv-item h3 {
+  font-family: var(--cond);
+  font-size: clamp(1.75rem, 2.8vw, 2.6rem);
+  letter-spacing: 0.05em;
+  line-height: 1;
+  font-weight: 400;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+.srv-item p {
+  grid-column: 2 / 4;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 540px;
+  transition: color 0.3s;
+}
+.srv-item .s-arrow {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border: 1px solid currentColor;
+}
+.srv-item.active, .srv-item:hover {
+  background: var(--ink);
+  color: var(--white);
+  padding-left: 2rem;
+}
+.srv-item.active .s-num, .srv-item:hover .s-num { color: var(--bg-stone); }
+.srv-item.active h3, .srv-item:hover h3 { color: var(--white); }
+.srv-item.active p, .srv-item:hover p { color: rgba(255, 255, 255, 0.78); }
+
+/* Live Interactive Preview Stage on the right (Stories vertical height matching list) */
+.srv-stage {
+  position: relative;
+  border: 2px solid var(--line);
+  background: var(--dark);
+  height: 100%;
+  min-height: 460px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.srv-stage img,
+.srv-stage video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s;
+}
+.srv-stage-hud {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--white);
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.srv-stage-hud .cross {
+  align-self: center;
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+
+/* WIX 1947 3-COLUMN TRIPTYCH STRIP — 3 REELS REAIS INTERATIVOS */
+.triptych-reels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 340px));
+  justify-content: center;
+  gap: 28px;
+  padding: 48px 4vw;
+  background: var(--dark);
+  border-bottom: 2px solid var(--line);
+}
+.reel-box {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  background: #000;
+  overflow: hidden;
+  border-radius: 18px;
+}
+.reel-box video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.reel-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, transparent 40%, rgba(0,0,0,0.82) 100%);
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--white);
+}
+.reel-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+}
+.reel-bot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.reel-bot h4 {
+  font-family: var(--cond);
+  font-size: 1.7rem;
+  letter-spacing: 0.06em;
+  font-weight: 400;
+  line-height: 1;
+}
+.reel-bot small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  color: rgba(255,255,255,0.72);
+  margin-top: 4px;
+}
+.sound-toggle {
+  background: rgba(22, 22, 21, 0.82);
+  border: 1px solid var(--white);
+  color: var(--white);
+  padding: 7px 14px;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.25s;
+}
+.sound-toggle:hover {
+  background: var(--white);
+  color: var(--ink);
+}
+
+/* 02 SOBRE — CARLOS SAUL (With User Uploaded Outdoor Camera Photo + Animated Counters + IG Highlights) */
+.sec-about {
+  position: relative;
+  background: var(--bg-stone);
+  padding: 6.5vw 5vw;
+  border-bottom: 2px solid var(--line);
+  overflow: hidden;
+}
+.about-grid {
+  position: relative;
+  z-index: 2;
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 5vw;
+  align-items: center;
+}
+.carlos-frame {
+  position: relative;
+  border: 2px solid var(--line);
+  aspect-ratio: 1 / 1.05;
+  overflow: hidden;
+  background: var(--dark);
+  box-shadow: 14px 14px 0 var(--ink);
+  cursor: pointer;
+}
+.carlos-frame img {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.carlos-frame:hover img {
+  transform: scale(1.05);
+}
+.carlos-hud {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(255,255,255,0.4);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  color: var(--white);
+  pointer-events: none;
+}
+
+.about-copy .kicker {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.about-copy h3 {
+  font-family: var(--cond);
+  font-size: clamp(2.6rem, 4.8vw, 4.4rem);
+  line-height: 0.94;
+  letter-spacing: 0.04em;
+  font-weight: 400;
+  margin-bottom: 1.2rem;
+}
+.about-copy h3 em {
+  font-family: var(--serif);
+  font-style: italic;
+  text-transform: none;
+  font-weight: 500;
+}
+.about-copy p {
+  font-size: 0.94rem;
+  line-height: 1.8;
+  color: #2C2B29;
+  margin-bottom: 1.5rem;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 2px solid var(--line);
+  background: var(--white);
+  margin-bottom: 1.5rem;
+}
+.st-cell {
+  padding: 1.1rem 1rem;
+  border-right: 2px solid var(--line);
+}
+.st-cell:last-child { border-right: 0; }
+.st-cell b {
+  display: block;
+  font-family: var(--cond);
+  font-size: 2.6rem;
+  line-height: 1;
+}
+.st-cell small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.ig-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ig-pill {
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: 0.25s;
+}
+.ig-pill:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* 03 GALERIA — INTERACTIVE FILTERABLE MOSAIC (Wix 1947 + Kove 2px Black Dividers) */
+.gal-controls {
+  background: var(--white);
+  padding: 18px 4vw;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.2rem 2.4rem;
+  border-bottom: 2px solid var(--line);
+}
+.f-btn {
+  padding: 4px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.25s, border-color 0.25s;
+}
+.f-btn.active, .f-btn:hover {
+  background: transparent;
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.gal-mosaic {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 270px;
+  grid-auto-flow: dense;
+  gap: 2px;
+  background: var(--line);
+  border-bottom: 2px solid var(--line);
+}
+.g-item {
+  position: relative;
+  overflow: hidden;
+  background: var(--dark);
+  cursor: pointer;
+}
+.g-item.wide { grid-column: span 2; }
+.g-item.tall { grid-row: span 2; }
+.g-item.hide { display: none; }
+.g-item img {
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.g-item:hover img {
+  transform: scale(1.06);
+}
+.g-hover {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 18, 18, 0.56);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--white);
+}
+.g-item:hover .g-hover {
+  opacity: 1;
+}
+.g-hover-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.8);
+}
+.g-hover-center {
+  align-self: center;
+  font-family: var(--cond);
+  font-size: 1.65rem;
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+.g-hover-bot {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+}
+
+/* 04 CLIENTES — CLEAN EDITORIAL BENTO */
+.clients-bar {
+  background: var(--white);
+  padding: 52px 5vw;
+  border-bottom: 2px solid var(--line);
+}
+.clients-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 38px 44px;
+  align-items: center;
+}
+.c-cell {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.c-cell img {
+  max-height: 52px;
+  max-width: 152px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: grayscale(100%) contrast(1.25);
+  opacity: 0.8;
+  transition: 0.3s;
+}
+.c-cell.tall-logo img {
+  max-height: 68px;
+}
+.c-cell:hover img {
+  filter: grayscale(0%) contrast(1);
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+/* 05 CONTATO & RODAPÉ (Wix 1947 + Beauté Dark Band) */
+footer {
+  position: relative;
+  background: var(--dark);
+  color: var(--white);
+  padding: 64px 5vw 36px;
+  overflow: hidden;
+}
+.footer-grid {
+  position: relative;
+  z-index: 2;
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 4vw;
+  align-items: center;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,255,255,0.16);
+}
+.footer-title {
+  font-family: var(--cond);
+  font-size: clamp(3rem, 5.8vw, 5.4rem);
+  line-height: 0.92;
+  letter-spacing: 0.04em;
+  margin-bottom: 1rem;
+}
+.footer-title em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+}
+.contact-list {
+  display: grid;
+  gap: 10px;
+}
+.c-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border: 1px solid rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.03);
+  transition: 0.3s;
+}
+.c-link:hover {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--white);
+  transform: translateX(6px);
+}
+.c-link small {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  opacity: 0.7;
+}
+.c-link b {
+  font-family: var(--cond);
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+  font-weight: 400;
+}
+
+.footer-bottom {
+  position: relative;
+  z-index: 2;
+  max-width: 1140px;
+  margin: 28px auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.55);
+  text-transform: uppercase;
+}
+
+/* LIGHTBOX */
+.lb {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 14, 14, 0.95);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 3vw;
+}
+.lb.open { display: flex; }
+.lb-box {
+  border: 1px solid rgba(255,255,255,0.4);
+  background: #000;
+  max-width: 90vw;
+  max-height: 88vh;
+}
+.lb-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: #fff;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+.lb-top button {
+  background: #fff;
+  color: #000;
+  border: 0;
+  padding: 5px 12px;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lb-box img {
+  max-width: 90vw;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* SCROLL REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 980px) {
+  .srv-layout, .about-grid, .footer-grid { grid-template-columns: 1fr; }
+  .srv-stage { height: auto; aspect-ratio: 9 / 14; min-height: 420px; }
+  .triptych-reels { grid-template-columns: minmax(0, 360px); }
+  .gal-mosaic { grid-template-columns: repeat(2, 1fr); }
+  .clients-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 680px) {
+  nav ul { display: none; }
+  .gal-mosaic { grid-template-columns: 1fr; }
+  .clients-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<div id="scroll-bar"></div>
+
+<!-- FIXED NAVBAR -->
+<header>
+  <a href="#inicio" class="nav-brand">
+    <img src="assets/logo_horizontal.png" alt="CS Creative">
+  </a>
+  <nav>
+    <ul>
+      <li><a href="#inicio" class="active">Início</a></li>
+      <li><a href="#servicos">01 Serviços</a></li>
+      <li><a href="#reels">02 Reels</a></li>
+      <li><a href="#sobre">03 Sobre</a></li>
+      <li><a href="#galeria">04 Galeria</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+  <a href="https://wa.me/5562998063372?text=Ol%C3%A1%20Carlos!%20Vi%20o%20site%20da%20CS%20Creative%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" class="nav-cta">Agendar ↗</a>
+</header>
+
+<!-- 1ª DOBRA: FULL-BLEED CINEMATIC VIDEO HERO -->
+<section class="hero" id="inicio">
+  <video class="hero-video" id="hero-vid" src="assets/hero_video.mp4" poster="assets/hero_poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <div class="hero-scrim"></div>
+
+  <div class="hero-content reveal">
+    <span class="hero-tag">Audiovisual • Fotografia • Reels • Social Media</span>
+    <h1 class="hero-title">
+      <strong>Narrativas visuais</strong> que vendem.
+    </h1>
+    <p class="hero-desc">
+      Conteúdo visual de alto impacto para incorporadoras, arquitetos, marcas e empreendimentos.
+    </p>
+    <div class="hero-btns">
+      <a href="#galeria" class="btn">Ver Portfólio →</a>
+      <a href="#servicos" class="btn outline">Nossos Serviços</a>
+    </div>
+  </div>
+
+  <a href="#servicos" class="hero-scroll-cue" aria-label="Rolar para serviços">Scroll</a>
+</section>
+
+<!-- KOVE KINETIC 2-BAND MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="mq-row dark">
+    <div class="mq-track">
+      <div class="mq-item">CS CREATIVE <span class="mq-dot"></span> DECORADOS &amp; APARTAMENTOS MODELO <span class="mq-dot"></span> CASACOR GOIÁS <span class="mq-dot"></span> VILLA DO COMENDADOR <span class="mq-dot"></span></div>
+      <div class="mq-item">CS CREATIVE <span class="mq-dot"></span> DECORADOS &amp; APARTAMENTOS MODELO <span class="mq-dot"></span> CASACOR GOIÁS <span class="mq-dot"></span> VILLA DO COMENDADOR <span class="mq-dot"></span></div>
+    </div>
+  </div>
+  <div class="mq-row light reverse">
+    <div class="mq-track">
+      <div class="mq-item">FOTOGRAFIA IMOBILIÁRIA <span class="mq-dot"></span> <em>Narrativas Visuais</em> <span class="mq-dot"></span> ACOMPANHAMENTO DE OBRAS <span class="mq-dot"></span> PRODUÇÃO DE REELS &amp; FILMES <span class="mq-dot"></span></div>
+      <div class="mq-item">FOTOGRAFIA IMOBILIÁRIA <span class="mq-dot"></span> <em>Narrativas Visuais</em> <span class="mq-dot"></span> ACOMPANHAMENTO DE OBRAS <span class="mq-dot"></span> PRODUÇÃO DE REELS &amp; FILMES <span class="mq-dot"></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 01 SERVIÇOS — BEAUTÉ INTERACTIVE HOVER ROWS + LIVE STAGE PREVIEW -->
+<div class="sec-header" id="servicos">
+  <div class="spine"></div>
+  <h2><span>01</span>SERVIÇOS</h2>
+</div>
+
+<section class="sec-services">
+  <div class="srv-layout">
+    <div class="srv-list reveal">
+      <div class="srv-item active" data-img="assets/deck_media/image12.jpeg" data-label="01 // DECORADOS & MODELOS" onclick="window.open('https://wa.me/5562998063372?text=Ol%C3%A1!%20Gostaria%20de%20or%C3%A7ar%20Fotografia%20de%20Decorados.','_blank')">
+        <span class="s-num">01</span>
+        <h3>DECORADOS &amp; APARTAMENTOS MODELO</h3>
+        <span class="s-arrow">Agendar ↗</span>
+        <p>Produzimos fotografias que convidam à essência do que é importante, realçando a iluminação, o potencial e o estilo de vida que cada decorado oferece.</p>
+      </div>
+
+      <div class="srv-item" data-img="assets/deck_media/image26.jpeg" data-label="02 // ACOMPANHAMENTO DE OBRAS" onclick="window.open('https://wa.me/5562998063372?text=Ol%C3%A1!%20Gostaria%20de%20or%C3%A7ar%20Acompanhamento%20de%20Obras.','_blank')">
+        <span class="s-num">02</span>
+        <h3>ACOMPANHAMENTO DE OBRAS</h3>
+        <span class="s-arrow">Agendar ↗</span>
+        <p>Documentamos cada etapa da construção com rigor técnico e estético, oferecendo uma visão detalhada do progresso e da qualidade do projeto.</p>
+      </div>
+
+      <div class="srv-item" data-img="assets/deck_media/image31.jpeg" data-label="03 // ÁREAS COMUNS & LAZER" onclick="window.open('https://wa.me/5562998063372?text=Ol%C3%A1!%20Gostaria%20de%20or%C3%A7ar%20Áreas%20Comuns%20e%20Lazer.','_blank')">
+        <span class="s-num">03</span>
+        <h3>ÁREAS COMUNS &amp; LAZER</h3>
+        <span class="s-arrow">Agendar ↗</span>
+        <p>Capturamos a essência, a escala arquitetônica e a funcionalidade dos espaços compartilhados, mostrando o valor agregado de cada empreendimento.</p>
+      </div>
+
+      <div class="srv-item" data-img="assets/srv_reel_04_poster.jpg" data-video="assets/srv_reel_04.mp4" data-label="04 // PRODUÇÃO DE VÍDEOS & REELS" onclick="location.href='#reels'">
+        <span class="s-num">04</span>
+        <h3>PRODUÇÃO DE VÍDEOS &amp; REELS</h3>
+        <span class="s-arrow">Ver Reels ↓</span>
+        <p>Produzimos vídeos em formatos wide e reels dinâmicos, tanto para lançamentos imobiliários quanto para produção de conteúdo, coberturas e social media.</p>
+      </div>
+    </div>
+
+    <div class="srv-stage reveal" id="srv-preview-box" data-full="assets/deck_media/image12.jpeg" data-title="Decorados & Apartamentos Modelo">
+      <img id="srv-preview-img" src="assets/deck_media/image12.jpeg" alt="Preview do Serviço">
+      <video id="srv-preview-vid" src="assets/srv_reel_04.mp4" poster="assets/srv_reel_04_poster.jpg" autoplay muted loop playsinline preload="auto" style="display:none"></video>
+      <div class="srv-stage-hud">
+        <div style="display:flex;justify-content:space-between">
+          <span id="srv-preview-label">01 // DECORADOS &amp; MODELOS</span>
+          <span>RAW · 4K</span>
+        </div>
+        <div class="cross">+</div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span>CS CREATIVE</span>
+          <span id="srv-expand-icon">⤢</span>
+        </div>
+      </div>
+      <button id="srv-sound-btn" class="sound-toggle" style="display:none;position:absolute;right:24px;bottom:24px;z-index:5" onclick="event.stopPropagation();toggleSound('srv-preview-vid', this)">🔇 Som</button>
+    </div>
+  </div>
+</section>
+
+<!-- 02 PRODUÇÕES DE VÍDEOS & REELS (Wix 1947 3-Column Visual Strip) -->
+<div class="sec-header" id="reels">
+  <div class="spine"></div>
+  <h2><span>02</span>PRODUÇÕES DE VÍDEOS</h2>
+</div>
+
+<section class="triptych-reels">
+  <div class="reel-box">
+    <video id="v1" src="assets/deck_media/VAHXP-Z2zkE.mp4" poster="assets/deck_media/image28.jpeg" autoplay muted loop playsinline preload="metadata"></video>
+    <div class="reel-overlay">
+      <div class="reel-top"><span>REEL 01 // LIFESTYLE &amp; LAZER</span><span>9:16 · 60FPS</span></div>
+      <div class="reel-bot">
+        <div><h4>ÁREAS COMUNS &amp; LAZER</h4><small>CINEMATIC WALKTHROUGH</small></div>
+        <button class="sound-toggle" onclick="toggleSound('v1', this)">🔇 Som</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="reel-box">
+    <video id="v2" src="assets/deck_media/VAHXP7d819o.mp4" poster="assets/deck_media/image27.jpeg" autoplay muted loop playsinline preload="metadata"></video>
+    <div class="reel-overlay">
+      <div class="reel-top"><span>REEL 02 // DECORADO</span><span>VIVRE CONDOMÍNIO</span></div>
+      <div class="reel-bot">
+        <div><h4>APRESENTAÇÃO DE DECORADO</h4><small>VIVRE · CONDOMÍNIO DE CASAS</small></div>
+        <button class="sound-toggle" onclick="toggleSound('v2', this)">🔇 Som</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="reel-box">
+    <video id="v3" src="assets/deck_media/VAHXP1mtCYI.mp4" poster="assets/deck_media/image29.jpeg" autoplay muted loop playsinline preload="metadata"></video>
+    <div class="reel-overlay">
+      <div class="reel-top"><span>REEL 03 // ENGENHARIA</span><span>VISTA 21 · EMISA</span></div>
+      <div class="reel-bot">
+        <div><h4>OBRAS EM ANDAMENTO</h4><small>ACOMPANHAMENTO DINÂMICO</small></div>
+        <button class="sound-toggle" onclick="toggleSound('v3', this)">🔇 Som</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 SOBRE CARLOS SAUL (Com a Foto Enviada em Anexo!) -->
+<div class="sec-header" id="sobre">
+  <div class="spine"></div>
+  <h2><span>03</span>SOBRE</h2>
+</div>
+
+<section class="sec-about">
+  <div class="about-grid">
+    <div class="carlos-frame reveal" data-full="assets/carlos_saul.jpg" data-title="Carlos Saul · Fundador CS Creative">
+      <img src="assets/carlos_saul.jpg" alt="Carlos Saul — Fundador CS Creative">
+      <div class="carlos-hud">
+        <div style="display:flex;justify-content:space-between"><span>[AF-C] CANON RAW</span><span>ISO 100</span></div>
+        <div style="display:flex;justify-content:space-between"><span>CARLOS SAUL</span><span>@CSCREATIVEGO</span></div>
+      </div>
+    </div>
+
+    <div class="about-copy reveal">
+      <div class="kicker">CARLOS SAUL · FUNDADOR CS CREATIVE</div>
+      <h3>VISÃO <em>Artística</em> COM OLHAR ESTRATÉGICO.</h3>
+      <p>
+        Aos 25 anos, um verdadeiro apaixonado pela fotografia. Com 8 anos no mercado imobiliário dentro de uma incorporadora, minha experiência complementa totalmente minha visão artística… isso me permite ter um olhar estratégico em cada projeto, capturando a essência de cada espaço e agregando ainda mais valor para o que já é belo.
+      </p>
+
+      <div class="about-stats">
+        <div class="st-cell">
+          <b>8+</b>
+          <small>Anos no Mercado Imobiliário</small>
+        </div>
+        <div class="st-cell">
+          <b>25</b>
+          <small>Anos · Diretor Criativo</small>
+        </div>
+        <div class="st-cell">
+          <b>360°</b>
+          <small>Foto · Vídeo · Reels</small>
+        </div>
+      </div>
+
+      <div class="ig-pills">
+        <a href="#galeria" class="ig-pill" data-filter-jump="decorados">Decorados</a>
+        <a href="#galeria" class="ig-pill" data-filter-jump="arquitetura">Arquitetura</a>
+        <a href="#galeria" class="ig-pill" data-filter-jump="obras">Obras</a>
+        <a href="#galeria" class="ig-pill" data-filter-jump="villa">Lifestyle &amp; Resort</a>
+        <a href="#reels" class="ig-pill">Bastidores &amp; Reels</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 GALERIA — INTERACTIVE FILTERABLE MOSAIC (10 Fotos de Impacto) -->
+<div class="sec-header" id="galeria">
+  <div class="spine"></div>
+  <h2><span>04</span>GALERIA</h2>
+</div>
+
+<section>
+  <div class="gal-controls">
+    <button class="f-btn active" data-filter="all">Todos</button>
+    <button class="f-btn" data-filter="decorados">Decorados</button>
+    <button class="f-btn" data-filter="villa">Villa do Comendador</button>
+    <button class="f-btn" data-filter="obras">Obras</button>
+    <button class="f-btn" data-filter="arquitetura">Arquitetura</button>
+  </div>
+
+  <div class="gal-mosaic">
+    <div class="g-item wide" data-cat="decorados" data-full="assets/deck_media/image21.jpeg" data-title="CASACOR Goiás · Living Principal">
+      <img src="assets/deck_media/image21.jpeg" alt="CASACOR Goiás">
+      <div class="g-hover"><div class="g-hover-top"><span>01 // CASACOR GOIÁS</span><span>RAW</span></div><div class="g-hover-center">LIVING CASACOR GOIÁS</div><div class="g-hover-bot"><span>INTERIORES</span><span>⤢</span></div></div>
+    </div>
+
+    <div class="g-item tall" data-cat="arquitetura" data-full="assets/foto4.jpg" data-title="Arquitetura & Patrimônio Histórico">
+      <img src="assets/foto4.jpg" alt="Fachada Histórica">
+      <div class="g-hover"><div class="g-hover-top"><span>02 // PATRIMÔNIO</span><span>GOIÁS</span></div><div class="g-hover-center">FACHADA NEOCLÁSSICA</div><div class="g-hover-bot"><span>ARQUITETURA</span><span>⤢</span></div></div>
+    </div>
+
+    <div class="g-item" data-cat="decorados" data-full="assets/deck_media/image12.jpeg" data-title="Apartamento Decorado · Gourmet Integrado">
+      <img src="assets/deck_media/image12.jpeg" alt="Gourmet Decorado">
+      <div class="g-hover"><div class="g-hover-top"><span>03 // DECORADOS</span><span>ISO 100</span></div><div class="g-hover-center">GOURMET &amp; ILUMINAÇÃO</div><div class="g-hover-bot"><span>ALTO PADRÃO</span><span>⤢</span></div></div>
+    </div>
+
+    <div class="g-item" data-cat="decorados" data-full="assets/deck_media/image20.jpeg" data-title="CASACOR Goiás · ÁZUS Casa Conceito">
+      <img src="assets/deck_media/image20.jpeg" alt="ÁZUS Casa Conceito">
+      <div class="g-hover"><div class="g-hover-top"><span>04 // CASACOR</span><span>DESIGN</span></div><div class="g-hover-center">ÁZUS CASA CONCEITO</div><div class="g-hover-bot"><span>INSTALAÇÃO</span><span>⤢</span></div></div>
+    </div>
+
+    <div class="g-item wide" data-cat="villa" data-full="assets/deck_media/image31.jpeg" data-title="Villa do Comendador · Pirenópolis">
+      <img src="assets/deck_media/image31.jpeg" alt="Villa do Comendador">
+      <div class="g-hover"><div class="g-hover-top"><span>05 // HOSPITALIDADE</span><span>PIRENÓPOLIS</span></div><div class="g-hover-center">VILLA DO COMENDADOR</div><div class="g-hover-bot"><span>ÁREAS DE LAZER</span><span>⤢</span></div></div>
+    </div>
+
+    <div class="g-item" data-cat="obras" data-full="assets/deck_media/image24.png" data-title="Exterior & Acompanhamento de Obras">
+      <img src="assets/deck_media/image24.png" alt="Obras P&B">
+      <div class="g-hover"><div class="g-hover-top"><span>06 // ENGENHARIA</span><span>MONO</span></div><div class="g-hover-center">EXTERIOR &amp; OBRAS</div><div class="g-hover-bot"><span>ACOMPANHAMENTO</span><span>⤢</span></div></div>
+    </div>
+
+    <div class="g-item" data-cat="villa" data-full="assets/deck_media/image42.jpeg" data-title="Villa do Comendador · Gastronomia & Vinho">
+      <img src="assets/deck_media/image42.jpeg" alt="Gastronomia">
+      <div class="g-hover"><div class="g-hover-top"><span>07 // LIFESTYLE</span><span>ADEGA</span></div><div class="g-hover-center">GASTRONOMIA &amp; CHARME</div><div class="g-hover-bot"><span>PIRENÓPOLIS</span><span>⤢</span></div></div>
+    </div>
+
+    <div class="g-item" data-cat="arquitetura" data-full="assets/foto15.jpg" data-title="Torre do Relógio · Simetria Arquitetônica">
+      <img src="assets/foto15.jpg" alt="Torre do Relógio">
+      <div class="g-hover"><div class="g-hover-top"><span>08 // ARQUITETURA</span><span>DETALHE</span></div><div class="g-hover-center">TORRE DO RELÓGIO</div><div class="g-hover-bot"><span>PATRIMÔNIO</span><span>⤢</span></div></div>
+    </div>
+
+    <div class="g-item wide" data-cat="arquitetura" data-full="assets/foto13.jpg" data-title="Arquitetura Colonial · Casarão Histórico">
+      <img src="assets/foto13.jpg" alt="Casarão Colonial">
+      <div class="g-hover"><div class="g-hover-top"><span>09 // HISTÓRIA</span><span>GOIÁS</span></div><div class="g-hover-center">SIMETRIA COLONIAL</div><div class="g-hover-bot"><span>FACHADA</span><span>⤢</span></div></div>
+    </div>
+
+    <div class="g-item" data-cat="obras" data-full="assets/deck_media/image26.jpeg" data-title="Verticalização & Acompanhamento Técnico">
+      <img src="assets/deck_media/image26.jpeg" alt="Edifício em obras">
+      <div class="g-hover"><div class="g-hover-top"><span>10 // OBRAS</span><span>GOIÂNIA</span></div><div class="g-hover-center">VERTICALIZAÇÃO</div><div class="g-hover-bot"><span>INCORPORAÇÃO</span><span>⤢</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 CLIENTES -->
+<div class="sec-header" id="clientes">
+  <div class="spine"></div>
+  <h2><span>05</span>CLIENTES</h2>
+</div>
+
+<section class="clients-bar">
+  <div class="clients-grid reveal">
+    <div class="c-cell"><img src="assets/clients/somos.png" alt="SOMOS"></div>
+    <div class="c-cell"><img src="assets/clients/emisa.png" alt="EMISA"></div>
+    <div class="c-cell"><img src="assets/clients/gmp.png" alt="GMP"></div>
+    <div class="c-cell"><img src="assets/clients/tropical.png" alt="Tropical"></div>
+    <div class="c-cell tall-logo"><img src="assets/clients/raiz_urbana.png" alt="Raiz Urbana"></div>
+    <div class="c-cell"><img src="assets/clients/partini.png" alt="Partini"></div>
+    <div class="c-cell"><img src="assets/clients/aevo.png" alt="AEVO"></div>
+    <div class="c-cell"><img src="assets/clients/emovel.png" alt="e-movel"></div>
+    <div class="c-cell tall-logo"><img src="assets/clients/villa.png" alt="Villa do Comendador"></div>
+    <div class="c-cell"><img src="assets/clients/amond.png" alt="Instituto Àmond"></div>
+    <div class="c-cell"><img src="assets/clients/brasil_design.png" alt="Grupo Brasil Design"></div>
+    <div class="c-cell"><img src="assets/clients/criotec.png" alt="Criotec"></div>
+  </div>
+</section>
+
+<!-- CONTATO & RODAPÉ -->
+<footer id="contato">
+  <div class="footer-grid reveal">
+    <div>
+      <h2 class="footer-title">VAMOS CRIAR<br><em>Narrativas</em> JUNTOS?</h2>
+      <p style="color:rgba(255,255,255,0.7);max-width:440px;line-height:1.7;font-size:0.92rem">
+        Entre em contato direto para agendar ensaios de decorados, acompanhamento de obras, filmes imobiliários ou produção de reels.
+      </p>
+    </div>
+
+    <div class="contact-list">
+      <a href="https://wa.me/5562998063372" target="_blank" rel="noopener" class="c-link">
+        <div><small>01 // WHATSAPP</small><br><b>(62) 99806-3372</b></div>
+        <span>↗</span>
+      </a>
+      <a href="mailto:csproducoes1@gmail.com" class="c-link">
+        <div><small>02 // E-MAIL</small><br><b>CSPRODUCOES1@GMAIL.COM</b></div>
+        <span>↗</span>
+      </a>
+      <a href="https://www.instagram.com/cscreativego/" target="_blank" rel="noopener" class="c-link">
+        <div><small>03 // INSTAGRAM</small><br><b>@CSCREATIVEGO</b></div>
+        <span>↗</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 CS CREATIVE</span>
+    <a href="#inicio">VOLTAR AO TOPO ↑</a>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb">
+  <div class="lb-box">
+    <div class="lb-top">
+      <span id="lb-title">CS CREATIVE</span>
+      <button id="lb-close">FECHAR [ESC]</button>
+    </div>
+    <img id="lb-img" src="" alt="Visualização Ampliada">
+  </div>
+</div>
+
+<script>
+// Scroll Progress & Active Nav Spy
+const sections = document.querySelectorAll('[id]');
+const navLinks = document.querySelectorAll('nav ul a');
+window.addEventListener('scroll', () => {
+  const s = document.documentElement.scrollTop || document.body.scrollTop;
+  const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  document.getElementById('scroll-bar').style.width = ((s / h) * 100) + '%';
+
+  let cur = 'inicio';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 180 && ['inicio','servicos','reels','sobre','galeria','contato'].includes(sec.id)) {
+      cur = sec.id;
+    }
+  });
+  navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + cur));
+});
+
+// Interactive Services Hover Stage (Beauté reference)
+const srvItems = document.querySelectorAll('.srv-item');
+const previewImg = document.getElementById('srv-preview-img');
+const previewVid = document.getElementById('srv-preview-vid');
+const previewSoundBtn = document.getElementById('srv-sound-btn');
+const previewExpandIcon = document.getElementById('srv-expand-icon');
+const previewLabel = document.getElementById('srv-preview-label');
+const previewBox = document.getElementById('srv-preview-box');
+let srvTimer = null;
+srvItems.forEach(item => {
+  item.addEventListener('mouseenter', () => {
+    clearTimeout(srvTimer);
+    srvItems.forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+    const vidSrc = item.dataset.video;
+    if (vidSrc) {
+      previewImg.style.display = 'none';
+      if (previewVid.getAttribute('src') !== vidSrc) previewVid.src = vidSrc;
+      previewVid.style.display = 'block';
+      previewVid.currentTime = 0;
+      previewVid.play().catch(() => {});
+      previewSoundBtn.style.display = 'inline-block';
+      previewExpandIcon.style.visibility = 'hidden';
+      previewLabel.textContent = item.dataset.label;
+      previewBox.dataset.isVideo = 'true';
+    } else {
+      previewVid.pause();
+      previewVid.muted = true;
+      previewSoundBtn.textContent = '🔇 Som';
+      previewVid.style.display = 'none';
+      previewSoundBtn.style.display = 'none';
+      previewExpandIcon.style.visibility = 'visible';
+      previewBox.dataset.isVideo = 'false';
+      previewImg.style.display = 'block';
+      previewImg.style.opacity = '0.4';
+      previewLabel.textContent = item.dataset.label;
+      srvTimer = setTimeout(() => {
+        previewImg.src = item.dataset.img;
+        previewBox.dataset.full = item.dataset.img;
+        previewBox.dataset.title = item.dataset.label;
+        previewImg.style.opacity = '1';
+      }, 120);
+    }
+  });
+});
+
+// Reels Sound Toggle
+function toggleSound(id, btn) {
+  const v = document.getElementById(id);
+  document.querySelectorAll('video').forEach(o => { if (o.id !== id) o.muted = true; });
+  document.querySelectorAll('.sound-toggle').forEach(b => { if (b !== btn) b.textContent = '🔇 Som'; });
+  v.muted = !v.muted;
+  btn.textContent = v.muted ? '🔇 Som' : '🔊 Ativo';
+}
+
+// Gallery Filter + IG Pill Jump
+const fBtns = document.querySelectorAll('.f-btn');
+const gItems = document.querySelectorAll('.g-item');
+function applyFilter(cat) {
+  fBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === cat));
+  gItems.forEach(it => {
+    it.classList.toggle('hide', cat !== 'all' && it.dataset.cat !== cat);
+  });
+}
+fBtns.forEach(btn => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
+document.querySelectorAll('[data-filter-jump]').forEach(pill => {
+  pill.addEventListener('click', () => applyFilter(pill.dataset.filterJump));
+});
+
+// Lightbox
+const lb = document.getElementById('lb');
+const lbImg = document.getElementById('lb-img');
+const lbTitle = document.getElementById('lb-title');
+document.querySelectorAll('[data-full]').forEach(el => {
+  el.addEventListener('click', () => {
+    if (el.dataset.isVideo === 'true') return;
+    lbImg.src = el.dataset.full;
+    lbTitle.textContent = el.dataset.title || 'CS CREATIVE';
+    lb.classList.add('open');
+  });
+});
+document.getElementById('lb-close').onclick = () => lb.classList.remove('open');
+lb.onclick = e => { if (e.target === lb) lb.classList.remove('open'); };
+window.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+// Scroll Reveal
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
