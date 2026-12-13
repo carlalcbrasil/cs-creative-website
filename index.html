@@ -3,8 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CS CREATIVE | Portfólio Criativo · Carlos Saul</title>
-<meta name="description" content="CS Creative por Carlos Saul — Fotografia, Vídeo e Reels para o mercado imobiliário, arquitetura e marcas em Goiânia/GO.">
+<title>CS Creative | Audiovisual &amp; Fotografia</title>
+<meta name="description" content="CS Creative — Conteúdo visual de alto impacto para incorporadoras, arquitetos, marcas e empreendimentos em Goiânia/GO. Audiovisual, Fotografia, Reels e Social Media.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cscreative.com.br/">
+<meta property="og:site_name" content="CS Creative">
+<meta property="og:title" content="CS Creative | Audiovisual &amp; Fotografia">
+<meta property="og:description" content="Conteúdo visual de alto impacto para incorporadoras, arquitetos, marcas e empreendimentos — Audiovisual, Fotografia, Reels e Social Media.">
+<meta property="og:image" content="https://cscreative.com.br/assets/hero_poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CS Creative | Audiovisual &amp; Fotografia">
+<meta name="twitter:description" content="Conteúdo visual de alto impacto para incorporadoras, arquitetos, marcas e empreendimentos — Audiovisual, Fotografia, Reels e Social Media.">
+<meta name="twitter:image" content="https://cscreative.com.br/assets/hero_poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -460,12 +470,27 @@ nav ul a:hover::after, nav ul a.active::after { width: 100%; }
   transition: color 0.3s;
 }
 .srv-item .s-arrow {
+  display: inline-block;
   font-family: var(--mono);
   font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   padding: 7px 14px;
   border: 1px solid currentColor;
+  white-space: nowrap;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.srv-item a.s-arrow:hover {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--white);
+}
+.srv-item .s-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 .srv-item.active, .srv-item:hover {
   background: var(--ink);
@@ -521,6 +546,7 @@ nav ul a:hover::after, nav ul a.active::after { width: 100%; }
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 340px));
   justify-content: center;
+  align-items: start;
   gap: 28px;
   padding: 48px 4vw;
   background: var(--dark);
@@ -528,6 +554,7 @@ nav ul a:hover::after, nav ul a.active::after { width: 100%; }
 }
 .reel-box {
   position: relative;
+  width: 100%;
   aspect-ratio: 9 / 16;
   background: #000;
   overflow: hidden;
@@ -561,6 +588,7 @@ nav ul a:hover::after, nav ul a.active::after { width: 100%; }
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
+  gap: 12px;
 }
 .reel-bot h4 {
   font-family: var(--cond);
@@ -586,6 +614,8 @@ nav ul a:hover::after, nav ul a.active::after { width: 100%; }
   font-size: 0.62rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: 0.25s;
 }
@@ -1097,10 +1127,13 @@ footer {
         <p>Capturamos a essência, a escala arquitetônica e a funcionalidade dos espaços compartilhados, mostrando o valor agregado de cada empreendimento.</p>
       </div>
 
-      <div class="srv-item" data-img="assets/srv_reel_04_poster.jpg" data-video="assets/srv_reel_04.mp4" data-label="04 // PRODUÇÃO DE VÍDEOS & REELS" onclick="location.href='#reels'">
+      <div class="srv-item" data-img="assets/srv_reel_04_poster.jpg" data-video="assets/srv_reel_04.mp4" data-label="04 // PRODUÇÃO DE VÍDEOS & REELS" onclick="window.open('https://wa.me/5562998063372?text=Ol%C3%A1!%20Gostaria%20de%20or%C3%A7ar%20Produ%C3%A7%C3%A3o%20de%20V%C3%ADdeos%20e%20Reels.','_blank')">
         <span class="s-num">04</span>
         <h3>PRODUÇÃO DE VÍDEOS &amp; REELS</h3>
-        <span class="s-arrow">Ver Reels ↓</span>
+        <div class="s-actions">
+          <a href="#reels" class="s-arrow" onclick="event.stopPropagation()">Ver Reels ↓</a>
+          <a href="https://wa.me/5562998063372?text=Ol%C3%A1!%20Gostaria%20de%20or%C3%A7ar%20Produ%C3%A7%C3%A3o%20de%20V%C3%ADdeos%20e%20Reels." target="_blank" rel="noopener" class="s-arrow" onclick="event.stopPropagation()">Agendar ↗</a>
+        </div>
         <p>Produzimos vídeos em formatos wide e reels dinâmicos, tanto para lançamentos imobiliários quanto para produção de conteúdo, coberturas e social media.</p>
       </div>
     </div>
@@ -1407,9 +1440,12 @@ srvItems.forEach(item => {
   });
 });
 
-// Reels Sound Toggle
+// Reels Sound Toggle (equalizing v3 volume with v1 and v2)
+const v3El = document.getElementById('v3');
+if (v3El) v3El.volume = 0.62;
 function toggleSound(id, btn) {
   const v = document.getElementById(id);
+  if (id === 'v3') v.volume = 0.62;
   document.querySelectorAll('video').forEach(o => { if (o.id !== id) o.muted = true; });
   document.querySelectorAll('.sound-toggle').forEach(b => { if (b !== btn) b.textContent = '🔇 Som'; });
   v.muted = !v.muted;
