@@ -1022,17 +1022,150 @@ footer {
   transform: translateY(0);
 }
 
-@media (max-width: 980px) {
-  .srv-layout, .about-grid, .footer-grid { grid-template-columns: 1fr; }
-  .srv-stage { height: auto; aspect-ratio: 9 / 14; min-height: 420px; }
+/* MOBILE DRAWER & RESPONSIVE */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-toggle {
+  display: none;
+  width: 40px;
+  height: 36px;
+  background: transparent;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 0;
+}
+.nav-toggle span {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.25s, opacity 0.25s;
+}
+.nav-toggle.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.mobile-menu {
+  position: fixed;
+  top: 62px;
+  left: 0;
+  right: 0;
+  background: #f3f2ee;
+  border-bottom: 2px solid var(--line);
+  z-index: 590;
+  display: none;
+  flex-direction: column;
+  padding: 12px 5vw 20px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(22, 22, 21, 0.14);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.mobile-menu a:last-child { border-bottom: 0; }
+
+@media (max-width: 1020px) {
+  nav ul { display: none; }
+  .nav-toggle { display: inline-flex; }
+  .srv-layout, .about-grid, .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .srv-stage { height: auto; aspect-ratio: 4 / 5; min-height: 380px; max-height: 68vh; }
   .triptych-reels { grid-template-columns: minmax(0, 360px); }
   .gal-mosaic { grid-template-columns: repeat(2, 1fr); }
   .clients-grid { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 680px) {
-  nav ul { display: none; }
-  .gal-mosaic { grid-template-columns: 1fr; }
-  .clients-grid { grid-template-columns: repeat(2, 1fr); }
+  header { padding: 0 4vw; }
+  .nav-brand img { height: 24px; }
+  .nav-cta { padding: 8px 12px; font-size: 0.62rem; letter-spacing: 0.14em; }
+
+  .hero {
+    height: 100svh;
+    min-height: 540px;
+    padding: 62px 5vw 0;
+  }
+  .hero-content { padding: 2vh 0 74px; max-width: 100%; }
+  .hero-tag {
+    font-size: 0.56rem;
+    letter-spacing: 0.14em;
+    padding: 5px 10px;
+    margin-bottom: 1rem;
+  }
+  .hero-title { font-size: clamp(1.95rem, 8.2vw, 2.55rem); min-height: 2.16em; }
+  .hero-desc { font-size: 0.9rem; line-height: 1.65; margin: 1rem 0 1.5rem; }
+  .hero-btns { gap: 10px; }
+  .btn { padding: 12px 18px; font-size: 0.64rem; letter-spacing: 0.16em; }
+  .hero-scroll-cue { bottom: 14px; font-size: 0.54rem; }
+  .hero-scroll-cue::after { height: 20px; }
+
+  .mq-item { font-size: 1.2rem; gap: 1rem; padding: 0 1rem; }
+  .sec-header { padding: 28px 4vw 22px; }
+  .spine { height: 28px; margin-bottom: 10px; }
+  .sec-header h2 { font-size: 1.75rem; }
+
+  .sec-services { padding: 28px 4vw; }
+  .srv-item {
+    grid-template-columns: 34px 1fr;
+    gap: 0.55rem 0.75rem;
+    padding: 1.25rem 0.9rem;
+  }
+  .srv-item.active, .srv-item:hover { padding-left: 1.15rem; }
+  .srv-item .s-num { font-size: 1.5rem; }
+  .srv-item h3 { font-size: 1.45rem; }
+  .srv-item p { grid-column: 1 / -1; font-size: 0.85rem; }
+  .srv-item .s-arrow,
+  .srv-item .s-actions {
+    grid-column: 1 / -1;
+    justify-self: start;
+    justify-content: flex-start;
+    margin-top: 4px;
+  }
+  .srv-item .s-arrow { padding: 6px 12px; font-size: 0.64rem; }
+  .srv-stage { aspect-ratio: 4 / 5; min-height: 320px; max-height: 62vh; }
+
+  .triptych-reels { padding: 28px 5vw; gap: 22px; grid-template-columns: minmax(0, 340px); }
+  .reel-bot h4 { font-size: 1.45rem; }
+
+  .sec-about { padding: 36px 5vw; }
+  .carlos-frame { max-width: 330px; width: 100%; margin: 0 auto; box-shadow: 8px 8px 0 var(--ink); }
+  .about-copy h3 { font-size: clamp(2.1rem, 9vw, 2.8rem); }
+  .about-copy p { font-size: 0.9rem; line-height: 1.7; }
+  .st-cell { padding: 0.85rem 0.5rem; }
+  .st-cell b { font-size: 2rem; }
+  .st-cell small { font-size: 0.52rem; letter-spacing: 0.06em; }
+
+  .gal-controls { padding: 14px 4vw; gap: 0.75rem 1.15rem; }
+  .f-btn { font-size: 0.62rem; letter-spacing: 0.14em; }
+  .gal-mosaic { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; }
+  .g-item.wide { grid-column: span 1; }
+  .g-item.tall { grid-row: span 1; }
+  .g-hover { padding: 12px; }
+  .g-hover-center { font-size: 1.15rem; }
+
+  .clients-bar { padding: 36px 5vw; }
+  .clients-grid { grid-template-columns: repeat(2, 1fr); gap: 18px 22px; }
+  .c-cell { height: 58px; }
+  .c-cell img { max-width: 126px; max-height: 44px; }
+  .c-cell.tall-logo img { max-height: 56px; }
+
+  footer { padding: 44px 5vw 28px; }
+  .footer-grid { padding-bottom: 32px; }
+  .footer-title { font-size: clamp(2.3rem, 11vw, 3.2rem); }
+  .c-link { padding: 14px 16px; }
+  .c-link b { font-size: 1.2rem; word-break: break-word; }
 }
 </style>
 </head>
@@ -1055,8 +1188,22 @@ footer {
       <li><a href="#contato">Contato</a></li>
     </ul>
   </nav>
-  <a href="https://wa.me/5562998063372?text=Ol%C3%A1%20Carlos!%20Vi%20o%20site%20da%20CS%20Creative%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" class="nav-cta">Agendar ↗</a>
+  <div class="nav-actions">
+    <a href="https://wa.me/5562998063372?text=Ol%C3%A1%20Carlos!%20Vi%20o%20site%20da%20CS%20Creative%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" class="nav-cta">Agendar ↗</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#inicio">Início</a>
+  <a href="#servicos">01 Serviços</a>
+  <a href="#reels">02 Reels</a>
+  <a href="#sobre">03 Sobre</a>
+  <a href="#galeria">04 Galeria</a>
+  <a href="#contato">Contato</a>
+</div>
 
 <!-- 1ª DOBRA: FULL-BLEED CINEMATIC VIDEO HERO -->
 <section class="hero" id="inicio">
@@ -1521,6 +1668,24 @@ document.querySelectorAll('[data-full]').forEach(el => {
 document.getElementById('lb-close').onclick = () => lb.classList.remove('open');
 lb.onclick = e => { if (e.target === lb) lb.classList.remove('open'); };
 window.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+// Mobile Menu Toggle
+const navToggle = document.getElementById('nav-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+if (navToggle && mobileMenu) {
+  navToggle.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    navToggle.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
 
 // Scroll Reveal
 const io = new IntersectionObserver(entries => {
